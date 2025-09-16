@@ -1,0 +1,50 @@
+<div class="user-profile">
+    <div class="profile-header">
+        <button (click)="goBack()" class="back-button">← Back to Routing Demo</button>
+        <h2>User Profile</h2>
+    </div>
+
+    <div class="profile-content" *ngIf="user; else userNotFound">
+        <div class="user-card">
+            <div class="user-avatar">
+                <span class="avatar-text">{{ user.name.charAt(0) }}</span>
+            </div>
+
+            <div class="user-details">
+                <h3>{{ user.name }}</h3>
+                <p class="user-role">{{ user.role }}</p>
+                <p class="user-email">{{ user.email }}</p>
+                <p class="user-id">ID: {{ user.id }}</p>
+            </div>
+        </div>
+
+        <div class="profile-actions">
+            <button (click)="editUser()" class="edit-button">Edit Profile</button>
+            <button (click)="goToSettings()" class="settings-button">Settings</button>
+            <button (click)="goBack()" class="back-button">Back to Demo</button>
+        </div>
+    </div>
+
+    <ng-template #userNotFound>
+        <div class="error-message">
+            <h3>❌ User Not Found</h3>
+            <p>No user found with ID: <strong>{{ userId }}</strong></p>
+            <p>Try these valid IDs: 123, 456, or 789</p>
+            <button (click)="goBack()" class="back-button">Go Back</button>
+        </div>
+    </ng-template>
+</div>
+
+<nav class="sub-nav">
+    <a routerLink="edit" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Edit</a>
+    <a routerLink="settings" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Settings</a>
+    <!-- in user-profile.html near sub-nav -->
+    <div style="text-align:center; margin:.5rem 0;" class="login-section">
+        <button (click)="login()" class="login-button">Login</button>
+        <button (click)="logout()" class="logout-button">Logout</button>
+    </div>
+</nav>
+
+<div *ngIf="loading">⏳ Loading...</div>
+
+<router-outlet></router-outlet>

@@ -1,0 +1,63 @@
+<div class="search-demo">
+    <div class="search-header">
+        <button (click)="goBack()" class="back-button">← Back to Routing Demo</button>
+        <h2>🔍 Query Parameters Demo</h2>
+    </div>
+
+    <div class="search-section">
+        <h3>1. Search with Query Parameters</h3>
+        <div class="search-form">
+            <input [(ngModel)]="searchQuery" placeholder="Enter search term..." class="search-input">
+
+            <select [(ngModel)]="searchType" class="search-select">
+                <option value="all">All Types</option>
+                <option value="tutorial">Tutorials</option>
+                <option value="article">Articles</option>
+            </select>
+
+            <button (click)="onSearch()" class="search-button">Search</button>
+            <button (click)="clearSearch()" class="clear-button">Clear</button>
+        </div>
+    </div>
+
+    <div class="url-section">
+        <h3>2. Current URL</h3>
+        <div class="url-display">
+            <code>{{ getCurrentUrl() }}</code>
+        </div>
+    </div>
+
+    <div class="results-section" *ngIf="currentQuery">
+        <h3>3. Search Results</h3>
+        <p>Found {{ searchResults.length }} results for "{{ currentQuery }}"
+            <span *ngIf="currentType !== 'all'">in {{ currentType }}s</span>
+        </p>
+
+        <div class="results" *ngIf="searchResults.length > 0; else noResults">
+            <div class="result-item" *ngFor="let result of searchResults">
+                <h4>{{ result.title }}</h4>
+                <p class="result-type">{{ result.type }}</p>
+                <p class="result-content">{{ result.content }}</p>
+            </div>
+        </div>
+
+        <ng-template #noResults>
+            <div class="no-results">
+                <p>No results found for "{{ currentQuery }}"</p>
+            </div>
+        </ng-template>
+    </div>
+
+    <div class="demo-links">
+        <h3>4. Try These Links</h3>
+        <a routerLink="/routing/search" [queryParams]="{q: 'angular', type: 'tutorial'}" class="demo-link">
+            Search for "angular" tutorials
+        </a>
+        <a routerLink="/routing/search" [queryParams]="{q: 'javascript', type: 'all'}" class="demo-link">
+            Search for "javascript" in all types
+        </a>
+        <a routerLink="/routing/search" [queryParams]="{q: 'vue', type: 'article'}" class="demo-link">
+            Search for "vue" articles
+        </a>
+    </div>
+</div>

@@ -1,0 +1,29 @@
+<div class="routing-demo">
+    <h2>🎯 Angular Routing Demo</h2>
+
+    <div class="demo-section">
+        <h3>1. Dynamic Routes with Parameters</h3>
+        <p>Click these links to see dynamic routing in action:</p>
+        <div class="demo-links">
+            <a routerLink="/routing/user/123" class="demo-link"> User 123 (John Doe)</a>
+            <a routerLink="/routing/user/456" class="demo-link">👤 User 456 (Jane Smith)</a>
+            <a routerLink="/routing/user/789" class="demo-link">👤 User 789 (Bob Johnson)</a>
+            <a routerLink="/routing/user/999" class="demo-link">❌ User 999 (Not Found)</a>
+        </div>
+    </div>
+
+    <div class="demo-section">
+        <h3>2. Query Parameters Demo</h3>
+        <p>Learn how to use query parameters for search and filtering:</p>
+        <a routerLink="/routing/search" class="demo-link">🔍 Search Demo</a>
+    </div>
+
+    <div class="demo-section">
+        <h3>3. Try It Yourself!</h3>
+        <p>Type a user ID and navigate:</p>
+        <input #userIdInput placeholder="Enter User ID (123, 456, 789)" class="demo-input">
+        <button (click)="navigateToUser(userIdInput.value)" class="demo-button">
+            Go to User Profile
+        </button>
+    </div>
+</div>
